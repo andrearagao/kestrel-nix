@@ -106,7 +106,7 @@
     settings = {
       add_newline = false;
       format = ''
-        [╭─ ](fg:#fe8019)$username at $hostname on $os
+        [╭─ ](fg:#fe8019)$username at $hostname
         [│  ](fg:#fe8019)$directory$git_branch$git_status$rust$golang$nodejs$terraform$kubernetes$nix_shell$cmd_duration
         [╰─](fg:#fe8019)$character'';
 
@@ -124,12 +124,6 @@
         ssh_only = false;
         style = "bold #fb4934";
         format = "[$hostname]($style)";
-      };
-
-      os = {
-        disabled = false;
-        style = "#ebdbb2";
-        format = "[$name]($style)";
       };
 
       character = {
