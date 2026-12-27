@@ -71,8 +71,7 @@ in
       set -g fish_color_autosuggestion 665c54
 
       function fish_greeting
-        if status is-interactive; and isatty stdout; and not set -q KESTREL_QUIET; and not set -q KESTREL_GREETED
-          set -gx KESTREL_GREETED 1
+        if status is-interactive; and isatty stdout; and not set -q KESTREL_QUIET
           if type -q fastfetch
             fastfetch
           end
