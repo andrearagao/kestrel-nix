@@ -102,6 +102,7 @@
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
+    enableFishIntegration = true;
     settings = {
       add_newline = false;
       format = "[╭─ ](fg:#665c54)$directory$git_branch$git_status$rust$golang$nodejs$terraform$kubernetes$nix_shell$cmd_duration\n[╰─](fg:#665c54)$character";
@@ -183,6 +184,7 @@
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
+    enableFishIntegration = true;
     defaultCommand = "fd --type f --hidden --follow --exclude .git";
     fileWidget.command = "fd --type f --hidden --follow --exclude .git";
     changeDirWidget.command = "fd --type d --hidden --follow --exclude .git";
@@ -200,11 +202,13 @@
   programs.carapace = {
     enable = true;
     enableZshIntegration = true;
+    enableFishIntegration = true;
   };
 
   programs.atuin = {
     enable = true;
     enableZshIntegration = true;
+    enableFishIntegration = true;
     settings = {
       auto_sync = false;
       update_check = false;
@@ -218,6 +222,7 @@
   programs.zoxide = {
     enable = true;
     enableZshIntegration = true;
+    enableFishIntegration = true;
   };
 
   # Discreet VM-oriented fastfetch layout (no ASCII logo, no desktop-only fields).

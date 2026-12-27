@@ -14,8 +14,9 @@ Declarative [Home Manager](https://github.com/nix-community/home-manager) flake 
   - Native `vim.lsp.config` / `vim.lsp.enable` for **Terraform/OpenTofu** (`terraform-ls`), **Rust** (`rust-analyzer`), **Go** (`gopls` + `goimports`), **TypeScript/JS** (`typescript-language-server` + `prettier`), **JSON/JSONC** (`vscode-json-language-server` + `SchemaStore-nvim` + `prettier`), plus Nix (`nil`) and Bash (`bash-language-server` + `shfmt`).
   - Prebuilt Nix Treesitter `.so` grammars for all target languages.
   - Nix-bundled plugins: `blink.cmp`, `conform.nvim`, `telescope.nvim` (+ `fzf-native`), `oil.nvim`, `gitsigns.nvim`, `trouble.nvim`, `lualine.nvim`, `fidget.nvim`, `which-key.nvim`, `indent-blankline`, `nvim-autopairs`, `Comment.nvim`, `gruvbox.nvim`.
-- **Shell & Terminal Flare** (`home/shell.nix`):
-  - `zsh` (autosuggestions, syntax highlighting, `dump-zsh-state.zsh` for Cursor's shell runner, double-ESC `sudo`), `starship` (Gruvbox framed prompt), `direnv` + `nix-direnv`, `carapace`, `atuin` (local-only), `zoxide`, `fzf` (Gruvbox).
+- **Shell & Terminal Flare** (`home/shell.nix`, `home/fish.nix`):
+  - `fish` installed via Nix and configured in Cursor Remote Machine settings (`~/.cursor-server/data/Machine/settings.json`) as `terminal.integrated.defaultProfile.linux` so opening a terminal in Cursor launches Fish without replacing `zsh` or `bash` as the OS/automation shell.
+  - `zsh` (autosuggestions, syntax highlighting, `dump-zsh-state.zsh` for Cursor's shell runner, double-ESC `sudo`), `starship` (Gruvbox framed prompt), `direnv` + `nix-direnv`, `carapace`, `atuin` (local-only), `zoxide`, `fzf` (Gruvbox) — wired for both `fish` and `zsh`.
   - Discreet VM-oriented `fastfetch` (`--logo none`) + `fortune -s | lolcat` flare on interactive terminal open (disable with `KESTREL_QUIET=1`, re-run anytime with `quote`).
 - **System Monitors** (`home/monitoring.nix`): `btop` and `bottom` (`btm`), both styled in Gruvbox Dark.
 - **Git, Kubernetes, Tmux, Rust Linker** (`home/git.nix`, `home/k9s.nix`, `home/tmux.nix`, `home/rust-linker.nix`):

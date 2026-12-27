@@ -6,6 +6,7 @@
   imports = [
     ./packages.nix
     ./shell.nix
+    ./fish.nix
     ./neovim.nix
     ./monitoring.nix
     ./git.nix
