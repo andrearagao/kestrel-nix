@@ -105,72 +105,108 @@
     enableFishIntegration = true;
     settings = {
       add_newline = false;
-      format = "[╭─ ](fg:#665c54)$directory$git_branch$git_status$rust$golang$nodejs$terraform$kubernetes$nix_shell$cmd_duration\n[╰─](fg:#665c54)$character";
+      format = ''
+        [╭─ ](fg:#fe8019)$username at $hostname on $os
+        [│  ](fg:#fe8019)$directory$git_branch$git_status$rust$golang$nodejs$terraform$kubernetes$nix_shell$cmd_duration
+        [╰─](fg:#fe8019)$character'';
+
+      line_break.disabled = true;
+      gcloud.disabled = true;
+
+      username = {
+        show_always = true;
+        style_user = "bold #b8bb26";
+        style_root = "bold #fb4934";
+        format = "[$user]($style)";
+      };
+
+      hostname = {
+        ssh_only = false;
+        style = "bold #fb4934";
+        format = "[$hostname]($style)";
+      };
+
+      os = {
+        disabled = false;
+        style = "#ebdbb2";
+        format = "[$name]($style)";
+      };
 
       character = {
-        success_symbol = "[❯](bold #b8bb26)";
-        error_symbol = "[❯](bold #fb4934)";
-        vimcmd_symbol = "[❮](bold #fabd2f)";
+        success_symbol = "[>](bold #b8bb26)";
+        error_symbol = "[>](bold #fb4934)";
+        vimcmd_symbol = "[<](bold #fabd2f)";
       };
 
       directory = {
-        style = "bold #83a598";
+        style = "bold #fabd2f";
         truncation_length = 4;
         truncate_to_repo = true;
+        format = "[$path]($style)[$read_only]($read_only_style) ";
       };
 
       git_branch = {
-        symbol = " ";
-        style = "bold #b8bb26";
-        format = "on [$symbol$branch]($style) ";
+        symbol = "";
+        style = "bold #d3869b";
+        format = "on [$branch(:$remote_branch)]($style) ";
       };
 
       git_status = {
-        style = "bold #fe8019";
+        style = "bold #fb4934";
         format = "([\\[$all_status$ahead_behind\\]]($style) )";
       };
 
       rust = {
-        symbol = "🦀 ";
+        symbol = "rs ";
         style = "#fe8019";
-        format = "via [$symbol($version )]($style)";
+        format = "[$symbol($version)]($style) ";
       };
 
       golang = {
-        symbol = "🐹 ";
+        symbol = "go ";
         style = "#83a598";
-        format = "via [$symbol($version )]($style)";
+        format = "[$symbol($version)]($style) ";
       };
 
       nodejs = {
-        symbol = "⬢ ";
+        symbol = "node ";
         style = "#b8bb26";
-        format = "via [$symbol($version )]($style)";
+        format = "[$symbol($version)]($style) ";
       };
 
       terraform = {
-        symbol = "💠 ";
+        symbol = "tf ";
         style = "#d3869b";
-        format = "via [$symbol$workspace]($style) ";
+        format = "[$symbol$workspace]($style) ";
       };
 
       kubernetes = {
         disabled = false;
-        symbol = "☸ ";
+        symbol = "k8s:";
         style = "#8ec07c";
         format = "[$symbol$context(\\($namespace\\))]($style) ";
+        contexts = [
+          {
+            context_pattern = "^gke_(?P<project>[^_]+)_(?P<region>[^_]+)_(?P<cluster>.+)$";
+            context_alias = "$cluster";
+          }
+          {
+            context_pattern = "^arn:aws:eks:[^:]+:[^:]+:cluster/(?P<cluster>.+)$";
+            context_alias = "$cluster";
+          }
+        ];
       };
 
       nix_shell = {
-        symbol = "❄ ";
-        style = "#8ec07c";
-        format = "via [$symbol$state]($style) ";
+        symbol = "nix:";
+        style = "#83a598";
+        format = "[$symbol$state]($style) ";
       };
 
       cmd_duration = {
         min_time = 2000;
         style = "#fabd2f";
-        format = "took [$duration]($style) ";
+        format = "[$duration]($style) ";
       };
     };
   };
@@ -184,7 +220,7 @@
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
-    enableFishIntegration = true;
+    enableFishIntegration = false;
     defaultCommand = "fd --type f --hidden --follow --exclude .git";
     fileWidget.command = "fd --type f --hidden --follow --exclude .git";
     changeDirWidget.command = "fd --type d --hidden --follow --exclude .git";
